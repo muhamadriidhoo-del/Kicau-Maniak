@@ -1,7 +1,6 @@
 # Emas vs saham vs dolar
 
-[Aplikasi Streamlit](http://192.168.100.25:8501) untuk tugas praktikum analisis
-big data. Aplikasi ini membandingkan harga emas, IHSG, dan kurs USD/IDR, serta
+[Aplikasi Streamlit](http://192.168.100.25:8501) ini membandingkan harga emas, IHSG, dan kurs USD/IDR, serta 
 menampilkan kinerja relatif, return, volatilitas, dan korelasi.
 
 ## Anggota kelompok
