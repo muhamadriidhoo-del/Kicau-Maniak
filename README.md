@@ -6,7 +6,7 @@ menampilkan kinerja relatif, return, volatilitas, dan korelasi.
 
 ## Anggota kelompok
 
-1. [Muhamad Ridho](https://www.instagram.com/mhmdrdho0_?gwpx=MXFpd21sNzloaDQxbA==)
+1. [Muhamad Ridho 021002402003](https://www.instagram.com/mhmdrdho0_?gwpx=MXFpd21sNzloaDQxbA==)
 2. ....
 3. ....
 
