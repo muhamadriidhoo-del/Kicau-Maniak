@@ -6,7 +6,7 @@ menampilkan kinerja relatif, return, volatilitas, dan korelasi.
 ## Anggota kelompok
 
 1. [Muhamad Ridho](https://www.instagram.com/mhmdrdho0_?gwpx=MXFpd21sNzloaDQxbA==)
-2. [Rasya Carissa Adara] (https://www.instagram.com/rsyacarissa?knvt=azJhMDB1bXhtejg0&utm_source=qr)
+2. [Rasya Carissa Adara](https://www.instagram.com/rsyacarissa?knvt=azJhMDB1bXhtejg0&utm_source=qr)
 3. ....
 
 ## Menjalankan aplikasi
