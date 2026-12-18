@@ -1,11 +1,7 @@
 # Emas vs saham vs dolar
 
-<<<<<<< HEAD
-[Aplikasi Streamlit](http://192.168.100.25:8501) ini membandingkan harga emas, IHSG, dan kurs USD/IDR, serta menampilkan kinerja relatif, return, volatilitas, dan korelasi.
-=======
 [Aplikasi Streamlit](https://kicau-maniak-mgnvjf6cmftterm2b2mse2.streamlit.app) ini membandingkan harga emas, IHSG, dan kurs USD/IDR, serta 
 menampilkan kinerja relatif, return, volatilitas, dan korelasi.
->>>>>>> f06c3700f279ddd1515c3a2a57209f5d0081cbed
 
 ## Anggota kelompok
 
