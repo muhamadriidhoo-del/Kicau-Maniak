@@ -39,7 +39,7 @@ atau **Monthly**. Pilih satu atau lebih aset untuk ditampilkan.
   interpretasi.
 
 Harga emas Yahoo Finance dalam USD per troy ounce dikalikan dengan kurs USD/IDR
-untuk mendapatkan estimasi rupiah per troy ounce. Data frekuensi lebih rendah
+lalu dibagi 31,1034768 untuk mendapatkan estimasi rupiah per gram. Data frekuensi lebih rendah
 dibentuk dari harga penutupan terakhir pada setiap periode. Nilai mentah emas,
 IHSG, dan kurs memakai satuan berbeda, sehingga perbandingan kinerjanya memakai
 persentase perubahan, bukan membandingkan nominal secara langsung.

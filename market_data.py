@@ -16,10 +16,11 @@ TIME_RANGE_YEARS = {
     "Sejak 2020": None,
 }
 
-GOLD = "Emas (Rp/oz)"
+GOLD = "Emas (Rp/gram)"
 STOCK = "IHSG (poin)"
 USD = "USD/IDR (Rp per USD)"
 ASSET_COLUMNS = [GOLD, STOCK, USD]
+TROY_OUNCE_TO_GRAM = 31.1034768
 
 TICKERS = {
     "gold": "GC=F",
@@ -53,7 +54,7 @@ def _simulate_prices(time_range: str) -> pd.DataFrame:
 
     return pd.DataFrame(
         {
-            GOLD: gold_usd * usd_idr,
+            GOLD: gold_usd * usd_idr / TROY_OUNCE_TO_GRAM,
             STOCK: stock,
             USD: usd_idr,
         },
@@ -123,7 +124,9 @@ def load_market_data(source: str, time_range: str) -> pd.DataFrame:
         prices = prices.rename(
             columns={"stock": STOCK, "usd": USD}
         )
-        prices[GOLD] = prices["gold"] * prices[USD]
+        prices[GOLD] = (
+            prices["gold"] * prices[USD] / TROY_OUNCE_TO_GRAM
+        )
         prices = prices[ASSET_COLUMNS]
     else:
         raise ValueError("Sumber data tidak dikenal.")

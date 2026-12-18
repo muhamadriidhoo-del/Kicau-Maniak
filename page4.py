@@ -7,8 +7,9 @@ st.header("Metodologi dan sumber data")
 st.subheader("Aset yang dibandingkan")
 st.markdown(
     """
-- **Emas:** harga futures emas (GC=F), dikonversi ke rupiah per troy ounce
-  menggunakan kurs USD/IDR.
+- **Emas:** harga futures emas (GC=F), dikonversi ke rupiah per gram
+  menggunakan kurs USD/IDR. Nilai USD per troy ounce dibagi 31,1034768
+  untuk mendapatkan harga per gram.
 - **Saham:** Indeks Harga Saham Gabungan (IHSG, ^JKSE), dalam poin indeks.
 - **Dolar:** kurs rupiah per dolar AS (USD/IDR); kenaikan nilai berarti rupiah
   melemah terhadap dolar.
@@ -27,8 +28,8 @@ st.markdown(
    frekuensi observasi (252 hari, 52 minggu, atau 12 bulan).
 4. Korelasi Pearson dihitung dari return pada frekuensi terpilih. Korelasi tidak
    membuktikan sebab-akibat.
-5. Harga emas dikonversi dari USD ke rupiah; kurs yang digunakan sama dengan seri
-   USD/IDR yang ditampilkan.
+5. Harga emas dikonversi dari USD per troy ounce ke rupiah per gram;
+   kurs yang digunakan sama dengan seri USD/IDR yang ditampilkan.
 """
 )
 

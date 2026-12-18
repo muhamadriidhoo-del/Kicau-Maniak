@@ -24,7 +24,7 @@ columns = st.columns(len(prices.columns))
 for column, asset in zip(columns, prices.columns):
     change = (latest[asset] / previous[asset] - 1) * 100
     if asset.startswith("Emas"):
-        value = f"Rp{latest[asset]:,.0f}/oz"
+        value = f"Rp{latest[asset]:,.0f}/gram"
     elif asset.startswith("IHSG"):
         value = f"{latest[asset]:,.0f} poin"
     else:
