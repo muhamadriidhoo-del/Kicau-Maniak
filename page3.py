@@ -1,6 +1,10 @@
 import streamlit as st
 
 from market_data import (
+    DATA_YAHOO,
+    GOLD,
+    STOCK,
+    USD,
     annualized_volatility,
     get_selected_prices,
     indexed_prices,
@@ -11,6 +15,19 @@ from market_data import (
 
 st.header("Analisis visual", icon=":material/analytics:")
 prices = get_selected_prices()
+if st.session_state.get("data_source") == DATA_YAHOO:
+    source_urls = {
+        GOLD: "[Emas (GC=F)](https://finance.yahoo.com/quote/GC=F/)",
+        STOCK: "[IHSG (^JKSE)](https://finance.yahoo.com/quote/%5EJKSE/)",
+        USD: "[USD/IDR](https://finance.yahoo.com/quote/USDIDR=X/)",
+    }
+    source_links = " · ".join(source_urls[asset] for asset in prices.columns)
+    st.markdown(f"Sumber data: {source_links} — Yahoo Finance.")
+else:
+    st.caption(
+        "Sumber data: simulasi edukasi offline; nilainya ilustratif, bukan "
+        "harga historis pasar."
+    )
 frequency = st.session_state.get("frequency", "Monthly")
 analysis_view = st.segmented_control(
     "Jenis analisis",
@@ -31,7 +48,12 @@ if analysis_view in ("Kinerja relatif", "Return"):
 
 if analysis_view == "Kinerja relatif":
     st.subheader("Kinerja relatif", icon=":material/show_chart:")
-    st.caption("Indeks 100 berarti nilai awal setiap seri pada periode terpilih.")
+    st.caption(
+        "Sumbu X menunjukkan tanggal dan sumbu Y menunjukkan indeks kinerja. "
+        "Setiap aset dimulai dari 100; nilai 110 berarti naik 10% sejak awal "
+        "periode, bukan harga nominal. Indeks lebih tinggi berarti kenaikan "
+        "relatif yang lebih besar."
+    )
     with st.container(border=True):
         st.echarts_chart(
             price_chart_spec(indexed_prices(prices), chart_type=chart_type),
@@ -41,8 +63,9 @@ if analysis_view == "Kinerja relatif":
 elif analysis_view == "Return":
     st.subheader(f"Return · {frequency}", icon=":material/trending_up:")
     st.caption(
-        "Return positif berarti nilai aset naik dibanding observasi sebelumnya; "
-        "untuk USD/IDR ini berarti rupiah melemah."
+        "Grafik menunjukkan perubahan persentase dibanding observasi sebelumnya. "
+        "Di atas garis 0 berarti naik dan di bawahnya berarti turun; untuk "
+        "USD/IDR, return positif berarti rupiah melemah terhadap dolar."
     )
     returns = period_returns(prices)
     if returns.empty:
@@ -61,8 +84,10 @@ elif analysis_view == "Volatilitas":
     else:
         volatility = annualized_volatility(prices, frequency)
         st.caption(
-            f"Volatilitas tahunan dihitung dari simpangan baku return "
-            f"{frequency} dan disetahunkan."
+            f"Tinggi batang menunjukkan besar-kecilnya fluktuasi return tahunan "
+            f"(simpangan baku return {frequency} yang disetahunkan). Batang "
+            "lebih tinggi berarti perubahan historis lebih berfluktuasi, bukan "
+            "menunjukkan arah kenaikan atau penurunan."
         )
         with st.container(border=True):
             st.echarts_chart(
@@ -117,9 +142,10 @@ elif analysis_view == "Korelasi":
     else:
         correlation = returns.corr().round(2)
         st.caption(
-            f"Korelasi Pearson dihitung dari return {frequency}. "
-            "Nilai mendekati +1 menunjukkan arah yang cenderung sama; "
-            "mendekati -1 menunjukkan arah berlawanan."
+            f"Setiap kotak membandingkan return dua aset pada frekuensi "
+            f"{frequency}. Warna merah dan nilai mendekati +1 berarti gerak "
+            "cenderung searah; biru dan nilai mendekati -1 berarti cenderung "
+            "berlawanan; warna netral mendekati 0 berarti hubungan linear lemah."
         )
         st.echarts_chart(
             {
